@@ -46,3 +46,60 @@ Indexes are **crucial** for enhancing the performance of database queries. They 
   - Maintenance overhead during `INSERT`, `UPDATE`, and `DELETE`.
 
 📌 **Storage Space Formula**:
+Estimated Size = Number of Rows × (Avg. Bytes per Indexed Column)
+
+
+---
+
+## 🌳 Types of Index Structures
+
+### 1️⃣ B-Tree Index (Balanced Tree)
+- Most common.
+- Layers: `Root Node → Intermediate Nodes → Leaf Nodes`.
+- Used in **binary search** strategy.
+- **Clustered Index**:
+  - Leaf nodes = actual data rows.
+  - Only **one per table**.
+  - Best on **Primary Key**.
+
+- **Nonclustered Index**:
+  - Leaf nodes = index values + **pointers**.
+  - **Multiple** allowed per table.
+  - Can include **non-indexed** column values.
+
+### 2️⃣ Bitmap Index
+- Good for **low-cardinality** columns (few unique values).
+- Uses bits (`1` or `0`) to map relationships.
+- Very **space-efficient** and **fast** with bitwise operations.
+
+### 3️⃣ Hashed Index
+- Uses **hashing functions** to determine index location.
+- Suitable for:
+  - **Distributed systems**
+  - **Large object indexing** (e.g., images)
+
+---
+
+## 🧩 Design Considerations
+
+- Index **columns frequently used** in `WHERE`, `ORDER BY`, `GROUP BY`.
+- Avoid on **frequently updated** tables — causes frequent index rebuilds.
+- Use **few indexes** on such tables.
+
+### ✅ Best Practices
+- **Heavily updated table**: Index few columns.
+- **Rarely updated table**: Use multiple indexes as needed.
+- Clustered Index → on `NOT NULL`, `UNIQUE` columns (like `Primary Key`).
+- High-cardinality (unique values) columns = ✅ Better performance.
+
+---
+
+## 📌 Summary
+- Indexing is the **most powerful** optimization tool.
+- Use wisely to balance **performance gain** with **storage and maintenance cost**.
+- Understand the data and **query patterns** before designing indexes.
+
+---
+
+> "Well my friends, thus ends our overview of database indexing. I hope that you learned something interesting. And until next time, have a great day." — Dr. Soper
+
